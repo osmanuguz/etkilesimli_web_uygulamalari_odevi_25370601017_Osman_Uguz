@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fikir Panosu | Proje Fikirleri Platformu</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="img/logo.svg" alt="Fikir Panosu Logo" class="brand-logo" width="40" height="40" />
+        <div class="brand-text">
+          <h1 class="brand-title">Fikir Panosu</h1>
+          <p class="brand-greeting" id="headerGreeting">Hoş geldin, Misafir</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Menüyü aç veya kapat"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Ana gezinme">
+        <ul class="nav-list" role="tablist">
+          <li>
+            <button type="button" class="nav-tab is-active" data-tab="feed" role="tab" aria-selected="true">
+              Akış
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-tab" data-tab="form" role="tab" aria-selected="false">
+              Fikir Ekle
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-tab" data-tab="saved" role="tab" aria-selected="false">
+              Kaydedilenler <span class="badge" id="savedCountBadge">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-tab" data-tab="settings" role="tab" aria-selected="false">
+              Ayarlar
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 1. BÖLÜM: AKIŞ (ANA SAYFA) -->
+    <section id="section-feed" class="page-section is-active" aria-labelledby="feedHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="feedHeading">Fikir Akışı</h2>
+          <p class="section-subtitle">Topluluk tarafından paylaşılan proje fikirlerini keşfet, ara ve kaydet.</p>
+        </div>
+        <span class="api-pill" id="apiStatusPill">Kaynak: JSONPlaceholder</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="searchInput" class="sr-only">Başlıkta ara</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="input-control"
+            placeholder="Fikir başlığında ara..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="filter-group">
+          <label for="authorFilter" class="sr-only">Yazara göre filtrele</label>
+          <select id="authorFilter" class="input-control">
+            <option value="all">Tüm Yazarlar</option>
+          </select>
+        </div>
+        <button type="button" id="resetFiltersBtn" class="btn btn-outline">Filtreleri Temizle</button>
+      </div>
+
+      <div id="loadingIndicator" class="state-box is-hidden" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Fikirler yükleniyor...</p>
+      </div>
+
+      <div id="errorBox" class="state-box state-error is-hidden" role="alert">
+        <p id="errorMessage">Fikirler yüklenemedi, lütfen tekrar deneyin.</p>
+        <button type="button" id="retryFetchBtn" class="btn btn-primary">Tekrar Dene</button>
+      </div>
+
+      <div id="emptyFeedBox" class="state-box is-hidden">
+        <p>Arama veya filtre kriterlerinize uygun sonuç bulunamadı.</p>
+      </div>
+
+      <div id="ideasGrid" class="ideas-grid" aria-live="polite"></div>
+
+      <div id="paginationBar" class="pagination-bar is-hidden">
+        <p id="paginationInfo" class="pagination-info"></p>
+        <button type="button" id="loadMoreBtn" class="btn btn-secondary">Daha Fazla Yükle</button>
+      </div>
+    </section>
+
+    <!-- 3. BÖLÜM: FİKİR EKLE / DÜZENLE (FORM) -->
+    <section id="section-form" class="page-section" aria-labelledby="formHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="formHeading">Yeni Fikir Paylaş</h2>
+          <p class="section-subtitle">Proje fikrini başlık, detaylı açıklama ve kategori seçerek panoya ekle.</p>
+        </div>
+        <button type="button" id="cancelEditBtn" class="btn btn-outline is-hidden">Düzenlemeyi İptal Et</button>
+      </div>
+
+      <form id="ideaForm" class="card-panel idea-form" novalidate>
+        <input type="hidden" id="editingIdeaId" value="" />
+
+        <div class="form-field">
+          <label for="ideaTitle">Fikir Başlığı <span class="required">*</span></label>
+          <input
+            type="text"
+            id="ideaTitle"
+            name="title"
+            class="input-control"
+            placeholder="Örn: Kampüs İçi Akıllı Bisiklet Paylaşım Ağı"
+            maxlength="100"
+          />
+          <p class="field-error" id="titleError" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <div class="label-row">
+            <label for="ideaBody">Fikir İçeriği <span class="required">*</span></label>
+            <span class="char-counter" id="bodyCharCounter">0 karakter (en az 20)</span>
+          </div>
+          <textarea
+            id="ideaBody"
+            name="body"
+            rows="5"
+            class="input-control"
+            placeholder="Fikrinin amacını, hedef kitlesini ve nasıl çalışacağını kısaca anlat..."
+          ></textarea>
+          <p class="field-error" id="bodyError" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="ideaAuthor">Yazar <span class="required">*</span></label>
+          <select id="ideaAuthor" name="userId" class="input-control">
+            <option value="">Yazar seçiniz...</option>
+          </select>
+          <p class="field-error" id="authorError" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="form-field category-fieldset">
+          <legend>Kategori <span class="required">*</span></legend>
+          <div class="radio-group" id="categoryGroup">
+            <label class="radio-pill">
+              <input type="radio" name="category" value="Web & Mobil" />
+              <span>Web &amp; Mobil</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="category" value="Yapay Zeka" />
+              <span>Yapay Zeka</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="category" value="Tasarım & UX" />
+              <span>Tasarım &amp; UX</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="category" value="Sosyal Etki" />
+              <span>Sosyal Etki</span>
+            </label>
+          </div>
+          <p class="field-error" id="categoryError" aria-live="polite"></p>
+        </fieldset>
+
+        <div class="form-field">
+          <label class="checkbox-label">
+            <input type="checkbox" id="acceptRules" name="rules" />
+            <span>Topluluk kurallarını ve fikir paylaşım ilkelerini okudum, kabul ediyorum.</span>
+          </label>
+          <p class="field-error" id="rulesError" aria-live="polite"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitIdeaBtn" class="btn btn-primary">Fikri Yayınla</button>
+          <button type="reset" id="resetFormBtn" class="btn btn-outline">Temizle</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. BÖLÜM: KAYDEDİLENLER -->
+    <section id="section-saved" class="page-section" aria-labelledby="savedHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="savedHeading">Kaydedilen Fikirler</h2>
+          <p class="section-subtitle">Beğendiğin ve daha sonra incelemek üzere kaydettiğin fikirler burada saklanır.</p>
+        </div>
+      </div>
+
+      <div id="emptySavedBox" class="state-box is-hidden">
+        <p>Henüz kaydedilmiş bir fikrin yok. Akış sekmesinden beğendiğin fikirleri kaydedebilirsin.</p>
+        <button type="button" id="goToFeedBtn" class="btn btn-primary">Akışa Göz At</button>
+      </div>
+
+      <div id="savedGrid" class="ideas-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- 5. BÖLÜM: AYARLAR -->
+    <section id="section-settings" class="page-section" aria-labelledby="settingsHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="settingsHeading">Uygulama Ayarları</h2>
+          <p class="section-subtitle">Tercihlerin tarayıcında (localStorage) güvenli biçimde saklanır.</p>
+        </div>
+      </div>
+
+      <form id="settingsForm" class="card-panel settings-panel" novalidate>
+        <div class="form-field">
+          <label for="usernameInput">Kullanıcı Adı</label>
+          <input
+            type="text"
+            id="usernameInput"
+            class="input-control"
+            placeholder="Örn: Osman Uğuz"
+            maxlength="40"
+          />
+          <p class="field-hint">Üst menüdeki karşılama alanında gösterilir.</p>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3 class="setting-title">Koyu Tema (Koyu Bordo Gece Modu)</h3>
+            <p class="field-hint">Göz yormayan koyu bordo ve antrasit arayüz görünümünü etkinleştir.</p>
+          </div>
+          <label class="switch" aria-label="Koyu tema anahtarı">
+            <input type="checkbox" id="darkThemeToggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3 class="setting-title">API Veri Kaynağı</h3>
+            <p class="field-hint">Kalıcı CRUD için yerel json-server (http://localhost:3001) veya çevrimiçi JSONPlaceholder seçilebilir.</p>
+          </div>
+          <select id="apiSourceSelect" class="input-control select-compact" aria-label="API Veri Kaynağı">
+            <option value="jsonplaceholder">JSONPlaceholder (Çevrimiçi)</option>
+            <option value="jsonserver">Yerel json-server (Kalıcı CRUD)</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Ayarları Kaydet</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- 2. BÖLÜM: FİKİR DETAY MODALI -->
+  <div id="ideaModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="category-chip" id="modalCategory">Genel</span>
+          <h2 id="modalTitle" class="modal-title"></h2>
+        </div>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Pencereyi kapat">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="author-box" id="modalAuthorBox">
+          <p class="author-name" id="modalAuthorName"></p>
+          <p class="author-meta" id="modalAuthorMeta"></p>
+        </div>
+
+        <p id="modalBodyText" class="modal-content-text"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="modalSaveBtn" class="btn btn-primary">Kaydet</button>
+        </div>
+
+        <div class="comments-section">
+          <h3 class="comments-heading">Yorumlar (<span id="modalCommentCount">0</span>)</h3>
+          <div id="modalCommentsLoading" class="inline-loading is-hidden">Yorumlar yükleniyor...</div>
+          <div id="modalCommentsError" class="field-error is-hidden"></div>
+          <div id="modalCommentsAccordion" class="accordion"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SİLME ONAY MODALI -->
+  <div id="confirmModal" class="modal-backdrop is-hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">Fikri Sil</h2>
+        <button type="button" id="closeConfirmBtn" class="icon-btn" aria-label="İptal et">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage">Bu fikri silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</p>
+        <div class="form-actions">
+          <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Evet, Sil</button>
+          <button type="button" id="cancelDeleteBtn" class="btn btn-outline">Vazgeç</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM (TOAST) -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Osman Uğuz</strong> &mdash; Öğrenci No: <strong>25370601017</strong></p>
+      <p class="footer-sub">Etkileşimli Web Uygulamaları Proje Ödevi &bull; Fikir Panosu</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

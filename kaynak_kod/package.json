@@ -1,0 +1,8 @@
+{
+  "name": "fikir-panosu-25370601017",
+  "version": "1.0.0",
+  "description": "Etkileşimli Web Uygulamaları Proje Ödevi - Fikir Panosu (Osman Uğuz)",
+  "scripts": {
+    "api": "npx json-server --watch db.json --port 3001"
+  }
+}

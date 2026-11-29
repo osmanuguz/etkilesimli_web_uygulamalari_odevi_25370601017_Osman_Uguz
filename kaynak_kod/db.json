@@ -1,0 +1,89 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Osman Uğuz",
+      "email": "osman.uguz@fikirpanosu.local",
+      "company": {
+        "name": "SUBÜ Frontend"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Elif Kaya",
+      "email": "elif.kaya@fikirpanosu.local",
+      "company": {
+        "name": "Tasarım Stüdyosu"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Mert Demir",
+      "email": "mert.demir@fikirpanosu.local",
+      "company": {
+        "name": "Veri Laboratuvarı"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Zeynep Arslan",
+      "email": "zeynep.arslan@fikirpanosu.local",
+      "company": {
+        "name": "Sosyal Girişim"
+      }
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "userId": 1,
+      "category": "Web & Mobil",
+      "title": "Kampüs İçi Canlı Ring ve Otobüs Takip Platformu",
+      "body": "Öğrencilerin kampüs ring araçlarının anlık konumunu, doluluk durumunu ve durağa tahmini varış süresini harita üzerinden görebildiği hafif bir web uygulaması."
+    },
+    {
+      "id": 2,
+      "userId": 2,
+      "category": "Tasarım & UX",
+      "title": "Erişilebilir Renk Kontrastı ve Tipografi Denetleyici",
+      "body": "Web geliştiricilerin seçtikleri arka plan ve yazı renklerini WCAG AA/AAA standartlarına göre anında test edip alternatif palet önerisi alabildiği etkileşimli araç."
+    },
+    {
+      "id": 3,
+      "userId": 3,
+      "category": "Yapay Zeka",
+      "title": "Ders Notlarından Otomatik Bilgi Kartı Oluşturucu",
+      "body": "Öğrencilerin yüklediği kısa özet metinlerinden sınav öncesi hızlı tekrar yapabilecekleri soru-cevap kartları ve mini testler üreten çalışma asistanı."
+    },
+    {
+      "id": 4,
+      "userId": 4,
+      "category": "Sosyal Etki",
+      "title": "KYK ve Öğrenci Evleri İçin Kitap Takas Ağı",
+      "body": "Dönem sonunda kullanılmayan ders kitaplarının ve romanların aynı şehirdeki öğrenciler arasında ücretsiz takas edilmesini sağlayan konum tabanlı pano."
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "postId": 1,
+      "name": "Durak bildirimleri harika olur",
+      "email": "elif.kaya@fikirpanosu.local",
+      "body": "Özellikle kış aylarında otobüsün kaç dakika sonra geleceğini bilmek büyük kolaylık sağlar."
+    },
+    {
+      "id": 2,
+      "postId": 1,
+      "name": "Çevrimdışı saat çizelgesi desteği",
+      "email": "mert.demir@fikirpanosu.local",
+      "body": "İnternet zayıf olduğunda bile en son güncel saat çizelgesinin localStorage'dan gösterilmesi çok kullanışlı olur."
+    },
+    {
+      "id": 3,
+      "postId": 2,
+      "name": "Koyu tema kontrolü de eklensin",
+      "email": "osman.uguz@fikirpanosu.local",
+      "body": "Hem açık hem koyu tema çiftlerini aynı anda kıyaslayan bir görünüm tasarımcılar için zaman kazandırır."
+    }
+  ]
+}

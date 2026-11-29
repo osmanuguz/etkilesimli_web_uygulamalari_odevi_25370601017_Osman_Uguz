@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Fikir Panosu Logosu">
+  <rect width="64" height="64" rx="16" fill="#5B1222"/>
+  <path d="M32 13c-8.28 0-15 6.55-15 14.63 0 5.14 2.72 9.65 6.84 12.26.75.48 1.24 1.28 1.33 2.17l.33 3.44h13l.33-3.44c.09-.89.58-1.69 1.33-2.17C44.28 37.28 47 32.77 47 27.63 47 19.55 40.28 13 32 13z" fill="#F8F3E9"/>
+  <path d="M26 48.5h12a1.5 1.5 0 0 1 0 3H26a1.5 1.5 0 0 1 0-3zm2.5 5h7a1.5 1.5 0 0 1 0 3h-7a1.5 1.5 0 0 1 0-3z" fill="#E6D3B3"/>
+  <circle cx="32" cy="27" r="4.5" fill="#7A1C32"/>
+  <path d="M32 18v3M32 33v3M23 27h3M38 27h3" stroke="#7A1C32" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
